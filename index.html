@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Confession to You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1a1a40, #000);
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+      color: #fff;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .confession-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255, 200, 255, 0.3);
+      animation: floatUp 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #ffdde1;
+      text-shadow: 0 0 10px #ff9a9e, 0 0 20px #fbc2eb;
+    }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #f9f9f9;
+    }
+
+    .hearts {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      animation: rise 5s linear infinite;
+    }
+
+    @keyframes rise {
+      from { transform: translate(-50%, 0); opacity: 1; }
+      to { transform: translate(-50%, -200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="confession-box">
+    <h1>My Confession</h1>
+    <p>
+      I don’t know if words will ever be enough to carry what my heart feels,  
+      but tonight under these stars, I want to confess:  
+      I’ve tried a thousand times to stay silent, to lock these feelings inside, but the truth is I’m consumed by you. Every morning begins with your thought and every night ends with your name echoing in my mind. I laugh, I act normal, but deep down it’s only you, always you.
+
+Idk if it’s love ,obsession, surrender or it’s me laying down every wall and saying it as it is: I am  fully, recklessly, fearlessly drowned in those eyes, the innocence, the strength, the courage, the vibe. No backup plan, no second thoughts. Just you.
+
+Ik my limits though. Nothing else, just pure gratitude, unconditional love and respect for you from my side.
+
+You mean the world to me Drishti.
+    </p>
+  </div>
+  <div class="hearts">💖</div>
+
+  <script>
+    // Create random stars
+    const stars = document.getElementById("stars");
+    for(let i = 0; i < 100; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      stars.appendChild(star);
+    }
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.innerHTML = "💖";
+      heart.className = "hearts";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
